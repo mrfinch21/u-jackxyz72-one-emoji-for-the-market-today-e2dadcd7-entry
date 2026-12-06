@@ -9,8 +9,11 @@ const MARKET_TODAY = "🫠";
 
 // The brief is strict: one line, exactly one emoji, nothing else.
 // No words, no caption, no trailing newline — the file IS the emoji.
+// The cap lives in a named constant so a future brief change edits
+// one line instead of hunting a magic number through the checks.
+const EXPECTED_GLYPHS = 1;
 const glyphs = Array.from(MARKET_TODAY);
-if (glyphs.length !== 1) {
+if (glyphs.length !== EXPECTED_GLYPHS) {
   throw new Error(`expected a single emoji, found ${glyphs.length} glyphs`);
 }
 
